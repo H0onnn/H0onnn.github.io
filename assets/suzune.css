@@ -1,0 +1,153 @@
+/* 스즈네 안내 페이지. 색, 모서리, 이름표와 판의 모양은 앱(src/theme, src/components/ui)에서 그대로 가져왔다. 배경은 앱 아이콘과 같은 밤벚꽃 골목이다. */
+:root {
+  --night: #1e2034;
+  --paper: #fcf8f6;
+  --ink: #2b2030;
+  --secondary: #dad6e2;
+  --accent: #c2386b;
+  --soft: #f4c6d6;
+  --panel: rgba(30, 32, 52, 0.93);
+  --panel-edge: rgba(255, 255, 255, 0.12);
+  --radius-tag: 9px;
+  --radius-bubble: 16px;
+  --radius-panel: 18px;
+  --gutter: 20px;
+  color-scheme: dark;
+}
+
+/* 캐릭터별 판과 강조 색 */
+.ren { --accent: #2f4b9e; --soft: #becbee; --panel: rgba(18, 20, 38, 0.93); }
+.aoi { --accent: #146f65; --soft: #b5e3db; --panel: rgba(22, 34, 36, 0.93); }
+.shion { --accent: #6b3fd4; --soft: #cfc2ea; --panel: rgba(34, 19, 40, 0.93); }
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--night); }
+
+/* 장면은 화면에 고정하고, 본문으로 내려가면 그늘이 짙어져 글이 잘 읽힌다 */
+html::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: url("/assets/suzune/scene.webp") center top / cover no-repeat;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(rgba(22, 26, 48, 0.58) 0, rgba(22, 26, 48, 0.45) 260px, rgba(22, 26, 48, 0.78) 720px);
+  color: var(--paper);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+img { display: block; }
+a { color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--paper); }
+:focus-visible { outline: 2px solid var(--soft); outline-offset: 3px; border-radius: 4px; }
+
+.page { max-width: 680px; margin: 0 auto; padding: 12px var(--gutter) 48px; }
+
+/* 위쪽 줄: 로고와 페이지 알약 */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; }
+.brand { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--paper); font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-decoration: none; }
+.brand img { width: auto; height: 26px; }
+.nav { display: flex; gap: 6px; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--panel-edge); border-radius: 999px; background: var(--panel); color: var(--paper);
+  font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.nav a[aria-current="page"] { background: var(--paper); color: var(--ink); }
+
+/* 첫 장면: 제목, 미요의 말풍선, 첫 판 위에 선 네 사람 */
+.hero { margin-top: 20px; text-shadow: 0 1px 10px rgba(22, 26, 48, 0.9); }
+.hero h1 { margin: 0; font-size: 32px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; }
+.hero .date { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+.bubble {
+  position: relative; max-width: 520px; margin: 20px auto 0; padding: 14px 18px;
+  background: var(--paper); color: var(--ink); border-radius: var(--radius-bubble);
+  font-weight: 600; line-height: 1.6; text-shadow: none; text-wrap: pretty;
+}
+.bubble::after {
+  content: ""; position: absolute; top: calc(100% - 1px); left: calc(50% - min(50%, 230px) + 44px); width: 20px; height: 13px;
+  background: var(--paper); clip-path: polygon(0 0, 100% 0, 35% 100%);
+}
+.cast { display: flex; align-items: flex-end; max-width: 460px; margin: 18px auto -5px; filter: drop-shadow(0 4px 8px rgba(12, 14, 30, 0.45)); }
+.cast img { flex: var(--w) 1 0; min-width: 0; width: 0; height: auto; }
+
+h2 { margin: 44px 0 12px; font-size: 20px; line-height: 1.4; font-weight: 800; letter-spacing: -0.01em; }
+h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.45; font-weight: 700; color: var(--soft); }
+p { margin: 0 0 12px; }
+.muted { color: var(--secondary); }
+.small { font-size: 14px; color: var(--secondary); }
+
+/* 판 뒤에서 내다보는 캐릭터가 있는 절 제목 */
+.with-sd { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.with-sd h2 { margin-top: 0; }
+.with-sd img { flex: none; width: 92px; height: 84px; margin-right: 14px; object-fit: cover; object-position: top; }
+
+/* 어두운 판 */
+.group { position: relative; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius-panel); padding: 18px; }
+.group + .group { margin-top: 12px; }
+.group > :last-child { margin-bottom: 0; }
+.group ul { margin: 0; padding-left: 1.2em; }
+.group li::marker { color: var(--soft); }
+.group li + li { margin-top: 8px; }
+.group > ul + p, .group > p + ul { margin-top: 12px; }
+.intro { position: relative; }
+
+/* 요약 카드: 한 명씩 맡는다 */
+.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.summary .group { margin: 0; min-height: 128px; padding-right: 106px; overflow: hidden; }
+.summary .group:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.summary p { margin: 0; font-size: 15px; line-height: 1.6; }
+.summary img { position: absolute; right: 10px; bottom: 0; width: 88px; height: 112px; object-fit: cover; object-position: top; }
+
+/* 판에 걸치는 이름표. 앱처럼 고양이 귀가 달린다. */
+.group:has(> .tag) { padding-top: 28px; }
+h2 + .group:has(> .tag) { margin-top: 38px; }
+.group + .group:has(> .tag) { margin-top: 42px; }
+.tag {
+  position: absolute; left: 18px; top: -17px; display: flex; align-items: center; min-height: 32px; padding: 0 13px;
+  background: var(--accent); color: #fff; border-radius: var(--radius-tag); font-size: 15px; font-weight: 700; line-height: 1.3;
+}
+.tag::before, .tag::after { content: ""; position: absolute; top: -10px; width: 15px; height: 12px; background: var(--accent); }
+.tag::before { left: 5px; clip-path: polygon(2px 0, 100% 100%, 0 100%); }
+.tag::after { right: 5px; clip-path: polygon(13px 0, 100% 100%, 0 100%); }
+.group-icon { position: absolute; right: 14px; top: -26px; width: 48px; height: 48px; }
+
+/* 항목 묶음: 표 대신 쓰는 정의 목록(좁은 화면에서 가로 스크롤이 없다) */
+.facts { margin: 0; }
+.facts div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--panel-edge); }
+.facts div:first-child { border-top: 0; padding-top: 0; }
+.facts div:last-child { padding-bottom: 0; }
+.facts dt { color: var(--soft); font-size: 15px; font-weight: 700; }
+.facts dd { margin: 0; }
+
+.path { font-weight: 700; }
+.group .note { margin-top: 12px; }
+
+.footer { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 56px; font-size: 14px; }
+.footer nav { display: flex; gap: 20px; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--secondary); }
+
+@media (max-width: 560px) {
+  .summary { grid-template-columns: 1fr; }
+  .summary .group { min-height: 116px; }
+  .facts div { grid-template-columns: 1fr; gap: 2px; }
+  .hero h1 { font-size: 28px; }
+}
+
+@media (max-width: 359px) {
+  .nav a { padding: 0 11px; }
+}
+
+/* 종이에는 배경이 찍히지 않으므로 어두운 글자로 바꾼다 */
+@media print {
+  :root { --paper: #fff; --secondary: #2b2030; --soft: #2b2030; --panel: transparent; --panel-edge: #999; }
+  html, body, .hero { background: none; color: var(--ink); text-shadow: none; }
+  html::before, .nav, .cast, .brand, .footer, .with-sd img, .summary img, .group-icon { display: none; }
+  .tag { position: static; display: inline-block; padding: 0; background: none; color: var(--ink); }
+  .tag::before, .tag::after { display: none; }
+}
