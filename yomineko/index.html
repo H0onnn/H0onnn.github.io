@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>요미네코: 일본어 읽기와 듣기</title>
+  <meta name="description" content="매일 한 편, 고양이 요미가 읽어 주는 일본어. 무료로 시작할 수 있어요.">
+  <meta name="theme-color" content="#3B2A68">
+  <meta property="og:title" content="요미네코: 일본어 읽기와 듣기">
+  <meta property="og:description" content="매일 한 편, 고양이 요미가 읽어 주는 일본어.">
+  <meta property="og:image" content="https://h0onnn.github.io/assets/yomineko-story.webp">
+  <link rel="icon" href="/assets/yomineko-icon.png">
+  <link rel="apple-touch-icon" href="/assets/yomineko-icon.png">
+  <link rel="preload" as="image" href="/assets/yomineko-story.webp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/yomineko-landing.css">
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-body">
+        <p class="hero-brand"><img src="/assets/yomineko-icon.png" alt="">요미네코</p>
+        <h1 id="title">이제,<br><em>네가 대답할 차례.</em></h1>
+        <p class="hero-lead">매일 한 편, 고양이 요미가<br>일본어를 읽어 줘요.</p>
+        <a class="store store-main" id="play" href="https://play.google.com/store/apps/details?id=com.prototype.japanesecontent">Google Play에서 무료로 받기</a>
+        <a class="store store-sub" href="https://apps.apple.com/kr/app/id6818558863">아이폰은 App Store에서 받기</a>
+      </div>
+    </section>
+
+    <div class="page">
+      <ul class="points">
+        <li><strong>한자를 몰라도 괜찮아요</strong>문장 아래에 한글 발음이 나와요.</li>
+        <li><strong>모르는 말은 눌러 보세요</strong>단어 뜻과 문장 풀이가 바로 나와요.</li>
+        <li><strong>내 수준에 맞게 골라요</strong>N4 쉬운 글부터 읽을 수 있어요.</li>
+      </ul>
+      <footer class="footer">
+        <nav aria-label="요미네코 안내">
+          <a href="/yomineko/support/">지원</a>
+          <a href="/yomineko/privacy/">개인정보처리방침</a>
+          <a href="/yomineko/terms/">이용약관</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+  <script>
+    // 광고 주소에 붙은 utm 값을 Google Play의 referrer로 넘겨, 어느 광고로 설치했는지 Play Console에서 보이게 한다.
+    (() => {
+      const utm = new URLSearchParams([...new URLSearchParams(location.search)].filter(([key]) => key.startsWith('utm_')));
+      if (utm.toString() === '') return;
+      const play = document.getElementById('play');
+      const url = new URL(play.href);
+      url.searchParams.set('referrer', utm.toString());
+      play.href = url.href;
+    })();
+  </script>
+</body>
+</html>
